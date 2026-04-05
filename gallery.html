@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>النجارة الحديثة – معرض الأعمال</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --wood-dark:  #2C1A0E;
+      --wood-mid:   #6B3A1F;
+      --wood-warm:  #A0522D;
+      --gold:       #C9A84C;
+      --gold-light: #E8CC7A;
+      --cream:      #FAF3E8;
+      --cream-dark: #EEE0C8;
+      --text-main:  #1C110A;
+      --text-muted: #7A5C44;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background: var(--cream);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(92deg, transparent 0px, transparent 6px, rgba(90,45,10,0.04) 6px, rgba(90,45,10,0.04) 7px),
+        repeating-linear-gradient(178deg, transparent 0px, transparent 18px, rgba(90,45,10,0.025) 18px, rgba(90,45,10,0.025) 19px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── HEADER ── */
+    header {
+      position: relative;
+      background: var(--wood-dark);
+      padding: 44px 40px 40px;
+      overflow: hidden;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    header::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, var(--wood-mid), var(--gold), var(--wood-mid));
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      top: -60px; left: -60px;
+      width: 300px; height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,168,76,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      animation: fadeDown 0.8s ease both;
+    }
+
+    .logo-icon {
+      width: 56px; height: 56px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 28px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+      flex-shrink: 0;
+    }
+
+    .logo-text h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.4rem, 4vw, 2.2rem);
+      color: var(--cream);
+      line-height: 1.1;
+    }
+
+    .logo-text p {
+      color: var(--gold-light);
+      font-size: 0.85rem;
+      font-weight: 300;
+      letter-spacing: 2px;
+      margin-top: 3px;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.09);
+      color: var(--cream);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 8px;
+      padding: 10px 20px;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: all 0.2s;
+      position: relative;
+      z-index: 2;
+    }
+
+    .back-btn:hover {
+      background: var(--gold);
+      color: var(--wood-dark);
+      border-color: var(--gold);
+    }
+
+    /* ── SECTION TITLE ── */
+    .ornament {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 32px 40px 0;
+      position: relative; z-index: 1;
+      animation: fadeUp 0.8s 0.1s ease both;
+    }
+    .ornament span { font-size: 1.3rem; color: var(--gold); }
+    .ornament-line { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--wood-warm), transparent); }
+    .ornament-text { font-size: 1.1rem; font-weight: 600; color: var(--wood-mid); letter-spacing: 3px; }
+
+    /* ── UPLOAD ZONE ── */
+    .upload-section {
+      position: relative; z-index: 1;
+      max-width: 1100px;
+      margin: 30px auto 0;
+      padding: 0 30px;
+      animation: fadeUp 0.9s 0.15s ease both;
+    }
+
+    .upload-zone {
+      border: 2px dashed var(--gold);
+      border-radius: 12px;
+      background: rgba(201,168,76,0.05);
+      padding: 40px 30px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.25s;
+      position: relative;
+    }
+
+    .upload-zone:hover, .upload-zone.drag-over {
+      background: rgba(201,168,76,0.12);
+      border-color: var(--wood-warm);
+      transform: translateY(-2px);
+    }
+
+    .upload-zone input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+      width: 100%;
+      height: 100%;
+    }
+
+    .upload-icon { font-size: 3rem; margin-bottom: 12px; line-height: 1; }
+
+    .upload-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--wood-dark);
+      margin-bottom: 6px;
+    }
+
+    .upload-hint {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      letter-spacing: 0.5px;
+    }
+
+    .upload-btn-label {
+      display: inline-block;
+      margin-top: 16px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: var(--wood-dark);
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 10px 28px;
+      border-radius: 6px;
+      box-shadow: 0 4px 14px rgba(201,168,76,0.4);
+      pointer-events: none;
+    }
+
+    /* ── GALLERY STATS BAR ── */
+    .gallery-bar {
+      position: relative; z-index: 1;
+      max-width: 1100px;
+      margin: 24px auto 0;
+      padding: 0 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      animation: fadeUp 0.9s 0.2s ease both;
+    }
+
+    .gallery-count {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+    }
+
+    .gallery-count strong { color: var(--wood-mid); font-size: 1rem; }
+
+    .clear-btn {
+      background: none;
+      border: 1px solid #d9c3ae;
+      color: var(--text-muted);
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.82rem;
+      padding: 6px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: none;
+    }
+
+    .clear-btn:hover { background: #fee; border-color: #c77; color: #a33; }
+
+    /* ── GALLERY GRID ── */
+    .gallery-wrap {
+      position: relative; z-index: 1;
+      max-width: 1100px;
+      margin: 18px auto 60px;
+      padding: 0 30px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 18px;
+    }
+
+    /* empty state */
+    .empty-state {
+      grid-column: 1/-1;
+      padding: 60px 20px;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    .empty-state .es-icon { font-size: 3.5rem; opacity: 0.4; margin-bottom: 16px; }
+    .empty-state p { font-size: 1rem; opacity: 0.7; }
+
+    /* ── IMAGE CARD ── */
+    .img-card {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--cream-dark);
+      aspect-ratio: 4/3;
+      box-shadow: 0 4px 18px rgba(44,26,14,0.12);
+      animation: popIn 0.4s ease both;
+      cursor: pointer;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.88); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    .img-card img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s;
+    }
+
+    .img-card:hover img { transform: scale(1.06); }
+
+    .img-card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(44,26,14,0.75) 0%, transparent 55%);
+      opacity: 0;
+      transition: opacity 0.3s;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 14px 12px;
+    }
+
+    .img-card:hover .img-card-overlay { opacity: 1; }
+
+    .img-name {
+      color: var(--cream);
+      font-size: 0.78rem;
+      max-width: 70%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .img-del-btn {
+      background: rgba(200,60,60,0.85);
+      border: none;
+      color: #fff;
+      border-radius: 6px;
+      width: 30px; height: 30px;
+      font-size: 14px;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s;
+      flex-shrink: 0;
+    }
+
+    .img-del-btn:hover { background: #c33; }
+
+    /* ── LIGHTBOX ── */
+    #lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(20,10,4,0.94);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 20px;
+      padding: 24px;
+    }
+
+    #lightbox.open { display: flex; }
+
+    #lightbox img {
+      max-width: 90vw;
+      max-height: 78vh;
+      border-radius: 8px;
+      box-shadow: 0 0 60px rgba(0,0,0,0.8);
+      object-fit: contain;
+      animation: popIn 0.25s ease;
+    }
+
+    .lb-name {
+      color: var(--gold-light);
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+    }
+
+    .lb-close {
+      position: absolute;
+      top: 20px;
+      left: 24px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #fff;
+      border-radius: 8px;
+      width: 42px; height: 42px;
+      font-size: 20px;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s;
+    }
+
+    .lb-close:hover { background: rgba(255,255,255,0.2); }
+
+    .lb-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #fff;
+      border-radius: 8px;
+      width: 46px; height: 46px;
+      font-size: 22px;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s;
+    }
+    .lb-nav:hover { background: rgba(255,255,255,0.2); }
+    .lb-prev { right: 16px; }
+    .lb-next { left: 16px; }
+
+    /* ── FOOTER ── */
+    footer {
+      position: relative; z-index: 1;
+      background: var(--wood-dark);
+      color: var(--text-muted);
+      text-align: center;
+      padding: 22px;
+      font-size: 0.82rem;
+      letter-spacing: 1px;
+      border-top: 3px solid var(--gold);
+    }
+    footer span { color: var(--gold-light); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 600px) {
+      header { padding: 30px 20px 26px; }
+      .ornament { padding: 24px 20px 0; }
+      .upload-section, .gallery-bar, .gallery-wrap { padding: 0 16px; }
+      .gallery-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo-wrap">
+      <svg width="220" height="68" viewBox="0 0 220 68" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;display:block;">
+        <defs><clipPath id="hxClip2"><polygon points="34,6 60,21 60,51 34,66 8,51 8,21"/></clipPath></defs>
+        <polygon points="34,1 65,19 65,54 34,69 3,54 3,19" fill="none" stroke="#C9A84C" stroke-width="1.8"/>
+        <polygon points="34,6 60,21 60,51 34,66 8,51 8,21" fill="#1e1108"/>
+        <g clip-path="url(#hxClip2)" stroke="#5a3010" stroke-width="0.7" opacity="0.5">
+          <line x1="8" y1="29" x2="60" y2="29"/>
+          <line x1="6" y1="38" x2="62" y2="38"/>
+          <line x1="6" y1="47" x2="62" y2="47"/>
+        </g>
+        <rect x="28" y="17" width="12" height="20" rx="2" fill="#A0522D"/>
+        <rect x="28" y="22" width="12" height="2" rx="0.5" fill="#6B3A1F"/>
+        <rect x="28" y="28" width="12" height="2" rx="0.5" fill="#6B3A1F"/>
+        <polygon points="28,37 40,37 43,54 25,54" fill="#E8CC7A"/>
+        <polygon points="28,47 40,47 43,54 25,54" fill="#C9A84C"/>
+        <line x1="30" y1="38" x2="30" y2="53" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+        <polygon points="34,6 60,21 57,23 34,9 11,23 8,21" fill="#C9A84C" opacity="0.65"/>
+        <text x="76" y="32" font-family="Tajawal,Cairo,sans-serif" font-size="22" font-weight="700" fill="#FAF3E8">النجارة الحديثة</text>
+        <rect x="76" y="37" width="136" height="2" rx="1" fill="#C9A84C"/>
+        <text x="78" y="53" font-family="Tajawal,Cairo,sans-serif" font-size="11" font-weight="400" fill="#C9A84C" letter-spacing="2">معرض الأعمال</text>
+      </svg>
+    </div>
+    <a href="النجارة_الحديثة.html" class="back-btn">← العودة للرئيسية</a>
+  </header>
+
+  <!-- SECTION TITLE -->
+  <div class="ornament">
+    <div class="ornament-line"></div>
+    <span>✦</span>
+    <div class="ornament-text">إضافة صور</div>
+    <span>✦</span>
+    <div class="ornament-line"></div>
+  </div>
+
+  <!-- UPLOAD ZONE -->
+  <div class="upload-section">
+    <div class="upload-zone" id="dropZone">
+      <input type="file" id="fileInput" accept="image/*" multiple />
+      <div class="upload-icon">📁</div>
+      <div class="upload-title">اسحب الصور هنا أو انقر للاختيار</div>
+      <div class="upload-hint">يمكنك رفع أكثر من صورة في وقت واحد · JPG، PNG، WEBP، GIF</div>
+      <div class="upload-btn-label">اختر الصور</div>
+    </div>
+  </div>
+
+  <!-- GALLERY BAR -->
+  <div class="gallery-bar">
+    <div class="gallery-count">
+      عدد الصور: <strong id="imgCount">0</strong>
+    </div>
+    <button class="clear-btn" id="clearBtn" onclick="clearAll()">🗑️ حذف الكل</button>
+  </div>
+
+  <!-- GALLERY GRID -->
+  <div class="gallery-wrap">
+    <div class="gallery-grid" id="gallery">
+      <div class="empty-state" id="emptyState">
+        <div class="es-icon">🖼️</div>
+        <p>لم يتم إضافة أي صور بعد<br>ارفع صورك من الأعلى لتظهر هنا</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    جميع الحقوق محفوظة &copy; 2025 &nbsp;|&nbsp; <span>النجارة الحديثة</span>
+  </footer>
+
+  <!-- LIGHTBOX -->
+  <div id="lightbox">
+    <button class="lb-close" onclick="closeLightbox()">✕</button>
+    <button class="lb-nav lb-prev" onclick="navLight(-1)">&#8250;</button>
+    <button class="lb-nav lb-next" onclick="navLight(1)">&#8249;</button>
+    <img id="lbImg" src="" alt="" />
+    <div class="lb-name" id="lbName"></div>
+  </div>
+
+  <script>
+    let images = []; // {src, name}
+    let lbIndex = 0;
+
+    const gallery    = document.getElementById('gallery');
+    const emptyState = document.getElementById('emptyState');
+    const imgCount   = document.getElementById('imgCount');
+    const clearBtn   = document.getElementById('clearBtn');
+    const fileInput  = document.getElementById('fileInput');
+    const dropZone   = document.getElementById('dropZone');
+
+    /* ── FILE INPUT ── */
+    fileInput.addEventListener('change', e => handleFiles(e.target.files));
+
+    /* ── DRAG & DROP ── */
+    dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('drag-over'); });
+    dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drag-over'));
+    dropZone.addEventListener('drop', e => {
+      e.preventDefault();
+      dropZone.classList.remove('drag-over');
+      handleFiles(e.dataTransfer.files);
+    });
+
+    function handleFiles(files) {
+      Array.from(files).forEach(file => {
+        if (!file.type.startsWith('image/')) return;
+        const reader = new FileReader();
+        reader.onload = e => addImage(e.target.result, file.name);
+        reader.readAsDataURL(file);
+      });
+      fileInput.value = '';
+    }
+
+    function addImage(src, name) {
+      const idx = images.length;
+      images.push({ src, name });
+      renderCard(idx);
+      updateUI();
+    }
+
+    function renderCard(idx) {
+      const { src, name } = images[idx];
+
+      // remove empty state if present
+      if (emptyState.parentElement) emptyState.remove();
+
+      const card = document.createElement('div');
+      card.className = 'img-card';
+      card.dataset.idx = idx;
+      card.innerHTML = `
+        <img src="${src}" alt="${name}" loading="lazy" />
+        <div class="img-card-overlay">
+          <span class="img-name">${name}</span>
+          <button class="img-del-btn" title="حذف" onclick="deleteImg(event,${idx})">✕</button>
+        </div>
+      `;
+      card.addEventListener('click', e => {
+        if (e.target.classList.contains('img-del-btn')) return;
+        openLightbox(parseInt(card.dataset.idx));
+      });
+      gallery.appendChild(card);
+    }
+
+    function deleteImg(e, idx) {
+      e.stopPropagation();
+      images[idx] = null; // mark deleted
+      // remove card
+      const card = gallery.querySelector(`.img-card[data-idx="${idx}"]`);
+      if (card) card.remove();
+      updateUI();
+    }
+
+    function clearAll() {
+      if (!confirm('هل تريد حذف جميع الصور؟')) return;
+      images = [];
+      gallery.innerHTML = '';
+      gallery.appendChild(emptyState);
+      updateUI();
+    }
+
+    function updateUI() {
+      const count = images.filter(Boolean).length;
+      imgCount.textContent = count;
+      clearBtn.style.display = count > 0 ? 'inline-block' : 'none';
+      if (count === 0 && !emptyState.parentElement) gallery.appendChild(emptyState);
+    }
+
+    /* ── LIGHTBOX ── */
+    function getLiveIndices() {
+      return images.map((img,i) => img ? i : null).filter(i => i !== null);
+    }
+
+    function openLightbox(idx) {
+      const live = getLiveIndices();
+      lbIndex = live.indexOf(idx);
+      showLb(live[lbIndex]);
+      document.getElementById('lightbox').classList.add('open');
+    }
+
+    function showLb(idx) {
+      document.getElementById('lbImg').src  = images[idx].src;
+      document.getElementById('lbName').textContent = images[idx].name;
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+
+    function navLight(dir) {
+      const live = getLiveIndices();
+      lbIndex = (lbIndex + dir + live.length) % live.length;
+      showLb(live[lbIndex]);
+    }
+
+    document.getElementById('lightbox').addEventListener('click', e => {
+      if (e.target === document.getElementById('lightbox')) closeLightbox();
+    });
+
+    document.addEventListener('keydown', e => {
+      if (!document.getElementById('lightbox').classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowRight') navLight(-1);
+      if (e.key === 'ArrowLeft')  navLight(1);
+    });
+  </script>
+
+</body>
+</html>

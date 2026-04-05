@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>النجارة الحديثة – تواصل معنا</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --wood-dark:   #2C1A0E;
+      --wood-mid:    #6B3A1F;
+      --wood-warm:   #A0522D;
+      --gold:        #C9A84C;
+      --gold-light:  #E8CC7A;
+      --cream:       #FAF3E8;
+      --cream-dark:  #EEE0C8;
+      --text-main:   #1C110A;
+      --text-muted:  #7A5C44;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background: var(--cream);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ─── WOOD GRAIN OVERLAY ─── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(
+          92deg,
+          transparent 0px,
+          transparent 6px,
+          rgba(90,45,10,0.04) 6px,
+          rgba(90,45,10,0.04) 7px
+        ),
+        repeating-linear-gradient(
+          178deg,
+          transparent 0px,
+          transparent 18px,
+          rgba(90,45,10,0.025) 18px,
+          rgba(90,45,10,0.025) 19px
+        );
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ─── HERO HEADER ─── */
+    header {
+      position: relative;
+      background: var(--wood-dark);
+      padding: 60px 40px 50px;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    header::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, var(--wood-mid), var(--gold), var(--wood-mid));
+    }
+
+    /* decorative chisel marks */
+    header::before {
+      content: '';
+      position: absolute;
+      top: -60px; left: -60px;
+      width: 300px; height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,168,76,0.12) 0%, transparent 70%);
+    }
+
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      animation: fadeDown 0.8s ease both;
+    }
+
+    .logo-icon {
+      width: 64px; height: 64px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 32px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+      flex-shrink: 0;
+    }
+
+    .logo-text h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      color: var(--cream);
+      line-height: 1.1;
+      letter-spacing: 1px;
+    }
+
+    .logo-text p {
+      color: var(--gold-light);
+      font-size: 0.95rem;
+      font-weight: 300;
+      letter-spacing: 2px;
+      margin-top: 4px;
+    }
+
+    /* ─── DIVIDER ─── */
+    .ornament {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 32px 40px 0;
+      animation: fadeUp 0.9s 0.2s ease both;
+      position: relative; z-index: 1;
+    }
+    .ornament span { font-size: 1.4rem; color: var(--gold); }
+    .ornament-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--wood-warm), transparent);
+    }
+    .ornament-text {
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: var(--wood-mid);
+      letter-spacing: 3px;
+    }
+
+    /* ─── MAIN GRID ─── */
+    main {
+      position: relative; z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      max-width: 1100px;
+      margin: 40px auto 60px;
+      padding: 0 30px;
+    }
+
+    @media (max-width: 720px) {
+      main { grid-template-columns: 1fr; padding: 0 20px; }
+    }
+
+    /* ─── CONTACT CARD ─── */
+    .contact-card {
+      background: #fff;
+      border: 1px solid var(--cream-dark);
+      border-radius: 4px;
+      padding: 40px 36px;
+      position: relative;
+      animation: fadeUp 1s ease both;
+      box-shadow: 0 4px 30px rgba(44,26,14,0.08);
+    }
+
+    .contact-card:first-child {
+      border-left: none;
+      border-radius: 4px 0 0 4px;
+      border-right: 1px solid var(--cream-dark);
+    }
+
+    .contact-card:last-child {
+      background: var(--wood-dark);
+      border-radius: 0 4px 4px 0;
+      border: none;
+      animation-delay: 0.15s;
+    }
+
+    @media (max-width: 720px) {
+      .contact-card:first-child { border-radius: 4px 4px 0 0; border-left: 1px solid var(--cream-dark); border-right: 1px solid var(--cream-dark); border-bottom: none; }
+      .contact-card:last-child { border-radius: 0 0 4px 4px; }
+    }
+
+    .card-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--wood-dark);
+      margin-bottom: 28px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--cream-dark);
+    }
+
+    .contact-card:last-child .card-heading {
+      color: var(--gold-light);
+      border-bottom-color: rgba(255,255,255,0.1);
+    }
+
+    /* ─── CONTACT ITEM ─── */
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 26px;
+      transition: transform 0.2s;
+    }
+
+    .contact-item:hover { transform: translateX(-4px); }
+
+    .ci-icon {
+      width: 44px; height: 44px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(201,168,76,0.3);
+    }
+
+    .contact-card:last-child .ci-icon {
+      background: rgba(255,255,255,0.12);
+      box-shadow: none;
+    }
+
+    .ci-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+
+    .contact-card:last-child .ci-label { color: var(--gold); }
+
+    .ci-value {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+
+    .contact-card:last-child .ci-value { color: var(--cream); }
+
+    a.ci-value {
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    a.ci-value:hover { color: var(--gold); }
+    .contact-card:last-child a.ci-value:hover { color: var(--gold-light); }
+
+    /* ─── MAP PLACEHOLDER ─── */
+    .map-box {
+      margin-top: 10px;
+      border-radius: 8px;
+      overflow: hidden;
+      height: 140px;
+      background: linear-gradient(135deg, var(--cream-dark), #ddd);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      border: 1px dashed var(--wood-warm);
+      letter-spacing: 1px;
+    }
+
+    /* ─── HOURS TABLE ─── */
+    .hours-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 6px;
+    }
+    .hours-table td {
+      padding: 7px 0;
+      font-size: 0.92rem;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      color: var(--cream);
+    }
+    .hours-table td:last-child {
+      text-align: left;
+      color: var(--gold-light);
+    }
+    .hours-table tr:last-child td { border-bottom: none; }
+
+    .badge {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--wood-dark);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      padding: 2px 8px;
+      border-radius: 20px;
+      margin-right: 4px;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      position: relative; z-index: 1;
+      background: var(--wood-dark);
+      color: var(--text-muted);
+      text-align: center;
+      padding: 22px;
+      font-size: 0.82rem;
+      letter-spacing: 1px;
+      border-top: 3px solid var(--gold);
+    }
+    footer span { color: var(--gold-light); }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── GALLERY BUTTON ─── */
+    .gallery-btn-wrap {
+      position: relative; z-index: 1;
+      display: flex;
+      justify-content: center;
+      margin: 36px auto 0;
+      max-width: 1100px;
+      padding: 0 30px;
+      animation: fadeUp 1s 0.3s ease both;
+    }
+
+    .gallery-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: var(--wood-dark);
+      text-decoration: none;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      padding: 16px 44px;
+      border-radius: 6px;
+      box-shadow: 0 8px 28px rgba(201,168,76,0.45);
+      transition: all 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .gallery-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.25), transparent);
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+
+    .gallery-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 36px rgba(201,168,76,0.55);
+    }
+    .gallery-btn:hover::before { opacity: 1; }
+
+    .gallery-btn-icon {
+      font-size: 1.5rem;
+      line-height: 1;
+    }
+
+    /* ─── SOCIAL BUTTONS ─── */
+    .social-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 24px;
+      flex-wrap: wrap;
+    }
+    .social-btn {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255,255,255,0.08);
+      color: var(--cream);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 6px;
+      padding: 8px 14px;
+      font-size: 0.85rem;
+      font-family: 'Tajawal', sans-serif;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+    .social-btn:hover {
+      background: var(--gold);
+      color: var(--wood-dark);
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo-wrap">
+      <svg width="260" height="80" viewBox="0 0 260 80" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;display:block;">
+        <defs><clipPath id="hxClip"><polygon points="40,7 70,25 70,60 40,78 10,60 10,25"/></clipPath></defs>
+        <polygon points="40,1 76,21 76,62 40,80 4,62 4,21" fill="none" stroke="#C9A84C" stroke-width="2"/>
+        <polygon points="40,7 70,25 70,60 40,78 10,60 10,25" fill="#1e1108"/>
+        <g clip-path="url(#hxClip)" stroke="#5a3010" stroke-width="0.8" opacity="0.5">
+          <line x1="10" y1="34" x2="70" y2="34"/>
+          <line x1="8"  y1="44" x2="72" y2="44"/>
+          <line x1="8"  y1="54" x2="72" y2="54"/>
+        </g>
+        <rect x="33" y="20" width="14" height="24" rx="2.5" fill="#A0522D"/>
+        <rect x="33" y="26" width="14" height="2.5" rx="0.5" fill="#6B3A1F"/>
+        <rect x="33" y="33" width="14" height="2.5" rx="0.5" fill="#6B3A1F"/>
+        <polygon points="33,44 47,44 51,64 29,64" fill="#E8CC7A"/>
+        <polygon points="33,55 47,55 51,64 29,64" fill="#C9A84C"/>
+        <line x1="36" y1="46" x2="36" y2="62" stroke="rgba(255,255,255,0.3)" stroke-width="1.2"/>
+        <polygon points="40,7 70,25 66,28 40,11 14,28 10,25" fill="#C9A84C" opacity="0.65"/>
+        <text x="90" y="38" font-family="Tajawal,Cairo,sans-serif" font-size="28" font-weight="700" fill="#FAF3E8" letter-spacing="0.5">النجارة الحديثة</text>
+        <rect x="90" y="45" width="160" height="2.5" rx="1.2" fill="#C9A84C"/>
+        <text x="92" y="64" font-family="Tajawal,Cairo,sans-serif" font-size="13" font-weight="400" fill="#C9A84C" letter-spacing="3">حرفة راسخة  ·  جودة لا تُضاهى</text>
+      </svg>
+    </div>
+  </header>
+
+  <div class="ornament">
+    <div class="ornament-line"></div>
+    <span>✦</span>
+    <div class="ornament-text">تواصل معنا</div>
+    <span>✦</span>
+    <div class="ornament-line"></div>
+  </div>
+
+  <main>
+    <!-- Card 1: بيانات التواصل -->
+    <div class="contact-card">
+      <div class="card-heading">بيانات التواصل</div>
+
+      <div class="contact-item">
+        <div class="ci-icon">📞</div>
+        <div>
+          <div class="ci-label">الهاتف</div>
+          <a href="tel:+201001234567" class="ci-value">+20 100 123 4567</a>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="ci-icon">📱</div>
+        <div>
+          <div class="ci-label">واتساب</div>
+          <a href="https://wa.me/201001234567" class="ci-value">+20 100 123 4567</a>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="ci-icon">✉️</div>
+        <div>
+          <div class="ci-label">البريد الإلكتروني</div>
+          <a href="/cdn-cgi/l/email-protection#ed84838b82ad808289889f838e8c9f9d8883999f94c3888a" class="ci-value"><span class="__cf_email__" data-cfemail="d1b8bfb7be91bcbeb5b4a3bfb2b0a3a1b4bfa5a3a8ffb4b6">[email&#160;protected]</span></a>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="ci-icon">📍</div>
+        <div>
+          <div class="ci-label">العنوان</div>
+          <div class="ci-value">١٢ شارع الصناعة، المنطقة الصناعية<br>القاهرة، مصر</div>
+        </div>
+      </div>
+
+      <div class="map-box">🗺️ &nbsp; الموقع على الخريطة</div>
+    </div>
+
+    <!-- Card 2: مواعيد وسوشيال -->
+    <div class="contact-card">
+      <div class="card-heading">مواعيد العمل</div>
+
+      <div class="contact-item">
+        <div class="ci-icon">🕐</div>
+        <div style="width:100%">
+          <div class="ci-label">جدول الأسبوع</div>
+          <table class="hours-table" style="margin-top:12px">
+            <tr>
+              <td>السبت – الأربعاء</td>
+              <td>٩ ص – ٩ م</td>
+            </tr>
+            <tr>
+              <td>الخميس</td>
+              <td>٩ ص – ٦ م</td>
+            </tr>
+            <tr>
+              <td>الجمعة</td>
+              <td><span class="badge">مغلق</span></td>
+            </tr>
+          </table>
+        </div>
+      </div>
+
+      <div style="margin-top: 28px;">
+        <div class="ci-label" style="color:var(--gold); margin-bottom:14px; letter-spacing:2px">تابعنا على</div>
+        <div class="social-row">
+          <a href="#" class="social-btn">📘 فيسبوك</a>
+          <a href="#" class="social-btn">📸 إنستغرام</a>
+          <a href="#" class="social-btn">▶️ يوتيوب</a>
+          <a href="#" class="social-btn">🐦 تويتر</a>
+        </div>
+      </div>
+
+      <div style="margin-top:28px; padding-top:22px; border-top:1px solid rgba(255,255,255,0.1)">
+        <div class="ci-label" style="color:var(--gold); margin-bottom:8px">ملاحظة</div>
+        <div class="ci-value" style="font-size:0.88rem; line-height:1.7; color:rgba(250,243,232,0.75)">
+          نستقبل الطلبات الخاصة والتصاميم المخصصة.<br>
+          يُرجى التواصل مسبقاً لتحديد موعد المعاينة.
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="gallery-btn-wrap" style="flex-direction:column;align-items:center;gap:14px;">
+    <a href="gallery.html" class="gallery-btn">
+      <span class="gallery-btn-icon">🖼️</span>
+      معرض أعمالنا
+      <span class="gallery-btn-icon">←</span>
+    </a>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;">
+      <a href="stats.html" style="display:inline-flex;align-items:center;gap:8px;background:rgba(44,26,14,0.08);color:var(--wood-mid);border:1px solid var(--cream-dark);border-radius:8px;padding:10px 22px;font-family:'Tajawal',sans-serif;font-size:.9rem;font-weight:600;text-decoration:none;transition:all .2s;" onmouseover="this.style.background='var(--wood-dark)';this.style.color='var(--gold-light)'" onmouseout="this.style.background='rgba(44,26,14,0.08)';this.style.color='var(--wood-mid)'">📊 إحصائيات الموقع</a>
+      <a href="admin.html" style="display:inline-flex;align-items:center;gap:8px;background:rgba(44,26,14,0.08);color:var(--wood-mid);border:1px solid var(--cream-dark);border-radius:8px;padding:10px 22px;font-family:'Tajawal',sans-serif;font-size:.9rem;font-weight:600;text-decoration:none;transition:all .2s;" onmouseover="this.style.background='var(--wood-dark)';this.style.color='var(--gold-light)'" onmouseout="this.style.background='rgba(44,26,14,0.08)';this.style.color='var(--wood-mid)'">⚙️ لوحة التحكم</a>
+    </div>
+  </div>
+
+  <fo
